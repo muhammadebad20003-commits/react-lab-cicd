@@ -45,7 +45,7 @@ pipeline {
           docker rm -f "${CONTAINER_NAME}" || true
           docker run -d --name "${CONTAINER_NAME}" --restart unless-stopped \
             -p "${HOST_PORT}:80" "${DOCKERHUB_REPO}:latest"
-          curl -fsS "http://localhost:${HOST_PORT}" > /dev/null
+          curl -fsS --retry 5 --retry-delay 2 "http://localhost:${HOST_PORT}" > /dev/null
         '''
       }
     }
